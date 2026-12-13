@@ -1,6 +1,6 @@
 """Data schemas for Chat API, session memory, and agent orchestration."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pydantic import BaseModel, Field
 
@@ -13,7 +13,7 @@ class ChatMessage(BaseModel):
     )
     content: str = Field(description="Text content of the message")
     timestamp: str = Field(
-        default_factory=lambda: datetime.now(timezone.utc).isoformat(),
+        default_factory=lambda: datetime.now(UTC).isoformat(),
         description="ISO 8601 UTC timestamp",
     )
 
